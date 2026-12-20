@@ -25,7 +25,7 @@ At this point you might be a little confused as to why you've never had to think
 
 $$ \mathrm{TMO_{clamp}}(C) = \mathrm{clamp}(C, 0, 1) $$
 
-This TMO, as you might guess, is quite flawed. Here's what it looks like when we apply this TMO to the memorial scene (the HDR scene file can be downloaded [here](https://www.cs.huji.ac.il/~danix/hdr/hdrs/memorial.hdr>)
+This TMO, as you might guess, is quite flawed. Here's what it looks like when we apply this TMO to the memorial scene (the HDR scene file can be downloaded [here](https://www.pauldebevec.com/Research/HDR/memorial.hdr))
 
 ![Simple clamp tone mapping](https://i.ibb.co/TcZcBYD/out.png)
 
@@ -39,7 +39,7 @@ The rest of this guide will explore a few simple tone mapping operators, as well
 
 ## Reinhard Tonemapping
 
-This is one of the simplest and most common TMOs, described by Reinhard et al. in this paper: https://www.cs.utah.edu/~reinhard/cdrom/tonemap.pdf.
+This is one of the simplest and most common TMOs, described by Reinhard et al. in this paper: https://doi.org/10.1145/566654.566575.
 
 Simply put, it is:
 
@@ -197,7 +197,7 @@ For some further reading, see John Hable's blog post about creating an improved 
 
 ## ACES Tone Mapping
 
-Another popular filmic tone mapping curve is ACES (Academy Color Encoding System). This is the default TMO used by Unreal Engine 4 so would be a perfectly good choice to use in your own real-time engine. The TMO curve is calculated through a couple of matrix transformations and formulae which are shown below (adapted from [​https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl](https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl​)):
+Another popular filmic tone mapping curve is ACES (Academy Color Encoding System). This is the default TMO used by Unreal Engine 4 so would be a perfectly good choice to use in your own real-time engine. The TMO curve is calculated through a couple of matrix transformations and formulae which are shown below (adapted from [https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl](https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl)):
 
 ```cpp
 static const std::array&lt;vec3, 3> aces_input_matrix =
@@ -308,7 +308,7 @@ vec3 camera_tonemap(vec3 v, float iso)
 
 So far, all the TMOs I've discussed have been *global tone mapping operators*. This means that the computation they do is only based on the input radiance value and global image parameters like the average luminance. Tone mapping operators which are a function of position are known as *local tone mapping operators*. These are generally far more expensive and hence unsuitable for real time graphics - yet widely used in digital photography. Local TMOs can also give strange results when applied to video.
 
-One local tone mapping operator is described in the same paper by Reinhard [et al.](https://www.cs.utah.edu/~reinhard/cdrom/tonemap.pdf). It involves a digital simulation of a process known as 'dodging and burning' in real photography, which essentially applies different contrast to different regions of the image, often resulting in more detailed images than global tone mapping operators are able to produce.
+One local tone mapping operator is described in the same paper by Reinhard [et al.](https://doi.org/10.1145/566654.566575). It involves a digital simulation of a process known as 'dodging and burning' in real photography, which essentially applies different contrast to different regions of the image, often resulting in more detailed images than global tone mapping operators are able to produce.
 
 # Conclusion
 
